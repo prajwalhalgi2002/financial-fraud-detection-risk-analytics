@@ -1,0 +1,20 @@
+// 1. Total Fraud Volume
+Fraud Transactions = 
+CALCULATE(
+    COUNTROWS(financial_transactions), 
+    financial_transactions[is_fraud] = 1
+)
+
+// 2. Fraud Rate (%)
+Fraud Rate = 
+DIVIDE(
+    [Fraud Transactions], 
+    COUNTROWS(financial_transactions)
+)
+
+// 3. High Velocity Transaction Volume
+High Velocity Transactions = 
+CALCULATE(
+    COUNTROWS(financial_transactions), 
+    financial_transactions[high_velocity_flag] = 1
+)
